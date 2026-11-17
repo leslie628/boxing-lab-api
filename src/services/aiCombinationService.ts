@@ -106,6 +106,14 @@ export const generateAICombinations = async (
         Never invent skill IDs or skill names.
         Use skill descriptions and categories to understand each technique.
 
+        SKILL ID ORDERING:
+        - Include only skills performed by "you", excluding opponent actions.
+        - Match each action performed by "you" to its corresponding existing skill ID.
+        - Preserve the exact chronological execution order of those actions in the steps array.
+        - The skillIds array must follow the same order as the corresponding "you" actions in steps.
+        - Never sort skill IDs alphabetically or by category.
+        - Include each skill only once unless it is genuinely performed multiple times.
+
         TACTICAL ANALYSIS:
 
         Before generating suggestions, consider:

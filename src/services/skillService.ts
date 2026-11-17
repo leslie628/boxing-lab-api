@@ -3,6 +3,12 @@ import type {
   Skill
 } from "../types/skill.js";
 
+interface CreateSkillRequest {
+  name: string;
+  description: string;
+  category: string;
+}
+
 export const getSkills = async (): Promise<Skill[]> => {
   const result = await pool.query(`
     SELECT s.id, s.name, s.category, s.description, s.created_at,us.status
@@ -36,4 +42,25 @@ export const updateSkillStatus = async (
 
   const updatedSkill = result.rows[0] ?? null;
   return updatedSkill;
+};
+
+
+export const createSkill = async ({
+  name,
+  description,
+  category,
+}: CreateSkillRequest) => {
+  const query = `
+    INSERT INTO skills (name, description, category)
+    VALUES ($1, $2, $3)
+    RETURNING *;
+  `;
+
+  const result = await pool.query(query, [
+    name,
+    description,
+    category,
+  ]);
+
+  return result.rows[0];
 };
