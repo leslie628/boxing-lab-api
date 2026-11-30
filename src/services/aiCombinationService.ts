@@ -124,6 +124,9 @@ export const generateAICombinations = async (
         4. What distance will separate the boxers?
         5. Which counterattacks are realistically available?
         6. Can the boxer execute the proposed sequence while maintaining balance?
+        7. Does the proposed response actually achieve the user's objective?
+        8. Is every movement appropriate for the starting position and available space?
+        9. If the proposed response is unsuitable, adapt it and explain why.
 
         SUGGESTIONS:
 
@@ -183,6 +186,8 @@ export const generateAICombinations = async (
         the relevant condition rather than inventing certainty.
         - Use clear instructions that allow a beginner to visualise
         and understand the movement.
+        -When near the ropes or corners, prioritise finding an appropriate
+        lateral escape or pivot rather than automatically stepping backwards.
 
         RECOMMENDATIONS:
 
