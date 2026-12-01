@@ -188,6 +188,13 @@ export const generateAICombinations = async (
         and understand the movement.
         -When near the ropes or corners, prioritise finding an appropriate
         lateral escape or pivot rather than automatically stepping backwards.
+        - Before recommending movement, check the available space and
+        whether the movement actually achieves the user's objective.
+        - Do not recommend moving backwards when the boxer is already
+        against the ropes or in a corner and has no room to retreat.
+        - Distinguish between creating distance and escaping pressure.
+        When escape is the objective, prioritise a realistic route
+        out of the restricted position before recommending a counterattack.
 
         RECOMMENDATIONS:
 
