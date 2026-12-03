@@ -11,7 +11,7 @@ interface CreateSkillRequest {
 
 export const getSkills = async (): Promise<Skill[]> => {
   const result = await pool.query(`
-    SELECT s.id, s.name, s.category, s.description, s.created_at,us.status
+    SELECT s.id, s.name, s.category, s.description, s.created_at,us.status, s.image_url, s.video_url
     FROM skills s left join user_skills us on s.id = us.skill_id
     ORDER BY created_at DESC
   `);
@@ -23,6 +23,8 @@ export const getSkills = async (): Promise<Skill[]> => {
     category: row.category,
     description: row.description,
     createdAt: row.created_at,
+    image_url: row.image_url,
+    video_url: row.video_url,
   }));
 };
 

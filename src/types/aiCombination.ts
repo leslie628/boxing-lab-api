@@ -22,4 +22,5 @@ export interface AICombinationResponse {
 export interface AICombinationStep {
   actor: "opponent" | "you";
   action: string;
+  skillId: string | null;
 }

@@ -70,8 +70,11 @@ export const generateAICombinations = async (
                         action: {
                           type: "string",
                         },
+                        skillId: {
+                          type: ["string", "null"],
+                        },
                       },
-                      required: ["actor", "action"],
+                      required: ["actor", "action","skillId"],
                       additionalProperties: false,
                     },
                   },
@@ -150,6 +153,18 @@ export const generateAICombinations = async (
         Each step must identify its actor:
         - "opponent"
         - "you"
+        - Each step must include a skillId property.
+        - For "you" steps, use the corresponding existing skill ID.
+        - For "opponent" steps, skillId must be null.
+        - If no existing skill matches, skillId must be null.
+        - Never invent skill IDs.
+
+        Each step must also include:
+        - skillId: The ID of the corresponding skill from AVAILABLE SKILLS
+          when the actor is "you".
+        - For opponent actions, skillId must be null.
+        - Never invent skill IDs.
+        - If no existing skill matches the action, skillId must be null.
 
         BOXING REALISM:
 
