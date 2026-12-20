@@ -6,6 +6,5 @@ export interface Skill {
   createdAt:string;
   status: 'natural' | 'needs-work' | null,
   image_url?: string | null,
-  video_url?: string | null,
-  gif_url: string | null
+  video_url?: string | null
 }
